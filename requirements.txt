@@ -1,0 +1,5 @@
+# Runtime. The [default] extra adds mutagen, certifi, requests, websockets,
+# brotli, pycryptodomex and yt-dlp-ejs at the versions yt-dlp supports.
+yt-dlp[default]==2026.12.12
+mutagen==1.48.1
+certifi==2026.11.20

@@ -1,0 +1,69 @@
+Building Raptor YouTube to MP3 from source (Windows x64 / macOS)
+==================================================================
+
+Windows prerequisites
+---------------------
+- Python 3.12+          https://www.python.org
+- pip packages:         pip install -r requirements-build.txt
+- Inno Setup 6:         winget install -e --id JRSoftware.InnoSetup
+- FFmpeg + ffprobe:     essentials build from https://www.gyan.dev/ffmpeg/builds/
+- Deno:                 https://deno.com  (or winget install DenoLand.Deno)
+
+Source files
+------------
+- youtube_to_mp3.py       core: URL validation/parsing, tool discovery, CLI
+- youtube_to_mp3_gui.py   the tkinter app (Raptor)
+- make_icon.py            regenerates raptor.ico / raptor.icns (needs pillow)
+- Raptor.spec             PyInstaller build spec
+- raptor.iss              Inno Setup installer script (Windows)
+- build_mac.sh            builds dist/Raptor.app and its zip (macOS)
+- requirements*.txt       pinned Python packages (runtime / build)
+
+macOS build (must run on a Mac)
+-------------------------------
+    brew install python-tk ffmpeg deno
+    ./build_mac.sh
+This writes dist/Raptor.app and dist/Raptor-macos-<arch>.zip, with ffmpeg,
+ffprobe and deno included. The app only runs on the architecture it was built
+on (arm64 or x86_64), and on that macOS version or newer.
+.github/workflows/build-macos.yml does the same for both on GitHub Actions.
+It is not notarized: on first launch macOS blocks it; allow it in
+System Settings > Privacy & Security > Open Anyway.
+Safari cookies need Full Disk Access for the app (or Terminal).
+
+Run from source on macOS:
+    python3 -m venv .venv
+    .venv/bin/pip install -r requirements.txt
+    .venv/bin/python youtube_to_mp3_gui.py
+
+Windows build steps
+-------------------
+1. App folder (PyInstaller onedir):
+       pyinstaller --noconfirm --clean Raptor.spec
+   This produces dist\Raptor\ with Raptor.exe and _internal\.
+
+2. Bundle the media tools (required — the app looks in bin\ first):
+       mkdir dist\Raptor\bin
+       copy ffmpeg.exe, ffprobe.exe and deno.exe into dist\Raptor\bin\
+
+3. Add README.txt, LICENSE.txt and the licenses\ folder into dist\Raptor\
+   (they ship in this source archive).
+
+4. Portable zip:
+       Compress-Archive -Path dist\Raptor -DestinationPath Raptor-portable.zip
+
+5. Installer (writes dist\Raptor-Setup.exe):
+       ISCC.exe raptor.iss
+
+Smoke test
+----------
+Both the GUI and the CLI can self-verify:
+    dist\Raptor\Raptor.exe --selftest <youtube-url> result.json [codec] [items]
+Exit code 0 and "status": "ok" in result.json means download, conversion,
+tagging and art embedding all worked; the JSON also reports which
+ffmpeg/deno binaries were used (they must point into dist\Raptor\bin).
+
+License
+-------
+GPL-3.0 — see LICENSE.txt. Bundled components keep their own licenses
+(licenses\THIRD-PARTY.txt).

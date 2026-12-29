@@ -1,0 +1,29 @@
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]  # Apple Silicon, Intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: brew install ffmpeg deno
+      - run: bash build_mac.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Raptor-${{ matrix.os }}
+          path: dist/Raptor-macos-*.zip
+          if-no-files-found: error

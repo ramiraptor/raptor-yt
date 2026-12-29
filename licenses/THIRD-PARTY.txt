@@ -1,0 +1,31 @@
+Third-party components bundled with Raptor YouTube to MP3
+===========================================================
+
+FFmpeg / ffprobe (bin\ffmpeg.exe, bin\ffprobe.exe)
+  Version: 9.1 "essentials" build by gyan.dev (Windows); Homebrew build (macOS)
+  License: GNU GPL v3 (see FFMPEG-LICENSE.txt and GPL-3.0.txt)
+  Source:  https://ffmpeg.org/download.html
+           https://www.gyan.dev/ffmpeg/builds/  (build scripts & sources)
+
+Deno (bin\deno.exe)
+  Version: 2.9.10
+  License: MIT (see DENO-MIT.txt)
+  Source:  https://github.com/denoland/deno
+
+yt-dlp (bundled in Raptor.exe)
+  License: The Unlicense / public domain (see YTDLP-UNLICENSE.txt)
+  Source:  https://github.com/yt-dlp/yt-dlp
+  Note:    at run time yt-dlp may fetch its official challenge-solver
+           script (yt-dlp/ejs) from GitHub and cache it locally.
+
+mutagen (bundled in Raptor.exe)
+  License: GNU GPL v2 or later (see GPL-3.0.txt for GPLv3)
+  Source:  https://github.com/quodlibet/mutagen
+
+Python runtime (bundled in Raptor.exe / _internal)
+  License: Python Software Foundation License
+           https://docs.python.org/3/license.html
+  Source:  https://www.python.org
+
+Raptor's own source code is published with the releases and licensed
+under the GNU GPL v3 (see ..\LICENSE.txt).
